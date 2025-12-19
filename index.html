@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Messages</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('https://png.pngtree.com/png-clipart/20241114/original/pngtree-a-couple-proposing-with-red-rose-on-valentine-png-image_16994496.png') no-repeat center center/cover;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 700px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        color: #ff4081;
+        margin-bottom: 30px;
+        font-size: 32px;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .love-btn {
+        padding: 15px 25px;
+        font-size: 20px;
+        background-color: #ff4081;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .love-btn:hover {
+        transform: scale(1.1);
+        background-color: #e91e63;
+    }
+
+    .message {
+        font-size: 22px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .message.show {
+        display: block;
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My Love to You ❤️</h1>
+    <div class="buttons">
+        <button class="love-btn" data-msg="1">❤️ Message 1</button>
+        <button class="love-btn" data-msg="2">🌹 Message 2</button>
+        <button class="love-btn" data-msg="3">💌 Message 3</button>
+        <button class="love-btn" data-msg="4">✨ Message 4</button>
+        <button class="love-btn" data-msg="5">🌙 Message 5</button>
+    </div>
+
+    <div id="msg1" class="message">"I miss you more than words can say… Every moment without you feels incomplete. You’re not just in my heart—you are my heart. I love you more than anything in this world." ❤️</div>
+    <div id="msg2" class="message">"Life feels brighter, softer, and more beautiful with you in it. Being away from you makes me realize just how much I need you. You are my everything, my safe place, my love." 🌹</div>
+    <div id="msg3" class="message">"Every beat of my heart whispers your name. I miss your smile, your touch, your presence… Life without you feels empty. I can’t wait to be in your arms again." 💌</div>
+    <div id="msg4" class="message">"You are my first thought in the morning and my last before I sleep. No matter where I am or what I do, you are always with me. I love you more deeply than I ever imagined." ✨</div>
+    <div id="msg5" class="message">"Sometimes I close my eyes just to feel you near… I miss you, I need you, I love you. You are not just important to me—you are my whole world." 🌙</div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.love-btn');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const msgId = 'msg' + btn.dataset.msg;
+        const msgEl = document.getElementById(msgId);
+
+        // Hide button and show message
+        btn.style.display = 'none';
+        msgEl.classList.add('show');
+    });
+});
+</script>
+
+</body>
+</html>
